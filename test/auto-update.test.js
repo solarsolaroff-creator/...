@@ -129,10 +129,12 @@ test('автообновление: успешный запуск по триг�
   assert.equal(remoteSha(fx.repo, fx.remote, 'main'), null);
   assert.equal(remoteSha(fx.repo, fx.remote, 'master'), null);
 
-  // Основной рабочий каталог не изменялся.
+  // Локальная целевая ветка чистая и синхронизирована fast-forward после успешного push.
   assert.equal(git(fx.repo, 'status', '--porcelain'), '');
-  assert.equal(fs.existsSync(path.join(fx.repo, 'CHANGELOG.md')), false);
+  assert.equal(git(fx.repo, 'rev-parse', 'HEAD'), newSha);
+  assert.match(fs.readFileSync(path.join(fx.repo, 'CHANGELOG.md'), 'utf8'), /добавить запись в журнал/);
   assert.match(logText(fx.repo), /SUCCESS/);
+  assert.match(logText(fx.repo), /fast-forward/);
 });
 
 test('автообновление: входящие изменения remote обновляют код и кэш Service Worker', (t) => {

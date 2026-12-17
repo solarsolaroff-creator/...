@@ -1035,7 +1035,28 @@ async function runOnceAttempt({ repo, config, triggerText, mergeRef, triggerFile
       report.commit = pushedSha;
       report.files = changes.paths;
       report.details.push(`push: ${remote}/${target} ← ${shortSha(pushedSha)}`);
-      report.details.push(`worktree: временный, удалён; основной каталог не изменялся`);
+
+      // Успешный push: если локальная копия на целевой ветке и чистая,
+      // подтягиваем её fast-forward, чтобы рабочее дерево не отставало от remote.
+      let localSync = 'локальная ветка не обновлялась (HEAD не на целевой ветке)';
+      const branchRes = git(repo, ['symbolic-ref', '--quiet', '--short', 'HEAD'], { allowFail: true });
+      if (branchRes.ok && branchRes.stdout.trim() === target) {
+        const inProgress = ['MERGE_HEAD', 'REBASE_HEAD', 'CHERRY_PICK_HEAD', 'rebase-merge', 'rebase-apply']
+          .some((name) => fs.existsSync(path.join(repo, '.git', name)));
+        const dirty = git(repo, ['status', '--porcelain', '--untracked-files=no'], { allowFail: true });
+        if (inProgress) {
+          localSync = 'локальная ветка не обновлена: в репозитории идёт merge/rebase';
+        } else if (!dirty.ok || dirty.stdout.trim()) {
+          localSync = 'локальная ветка не обновлена: есть незакоммиченные изменения';
+        } else {
+          const ff = git(repo, ['merge', '--ff-only', pushedSha], { allowFail: true, timeout: 60000 });
+          localSync = ff.ok
+            ? `локальная ветка ${target}: fast-forward до ${shortSha(pushedSha)}`
+            : 'локальная ветка не обновлена: fast-forward невозможен (конфликт с локальными/неотслеживаемыми файлами)';
+        }
+      }
+      report.details.push(localSync);
+      report.details.push('worktree: временный, удалён; основной каталог до успешного push не изменялся');
       return finalize('SUCCESS', { summary: commitMessage.subject });
     } finally {
       cleanupWorktree(repo, worktree, tmpParent);
