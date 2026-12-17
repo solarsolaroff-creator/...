@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141218" />
+  <title>Сводка — новости про программирование</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-style="m3">
+  <div class="app-bg" id="appBg" aria-hidden="true">
+    <div class="app-bg-gradient"></div>
+    <div class="app-bg-blob b1"></div>
+    <div class="app-bg-blob b2"></div>
+    <div class="app-bg-blob b3"></div>
+    <div class="app-bg-blob b4"></div>
+    <div class="app-bg-blob b5"></div>
+    <div class="app-bg-shape pill-green"></div>
+    <div class="app-bg-shape bar-rainbow"></div>
+    <div class="app-bg-shape circle-orange"></div>
+    <div class="app-bg-shape plus-glass">+</div>
+    <div class="app-bg-shape shape-2"></div>
+    <div class="app-bg-shape shape-3"></div>
+    <div class="app-bg-shape shape-4"></div>
+    <div class="app-bg-shape shape-5"></div>
+    <div class="app-bg-shape shape-6"></div>
+  </div>
+
+  <div class="app" id="app" data-liquid-ignore>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7L3 12l5 5"/><path d="M16 7l5 5-5 5"/><path d="M13 5l-2 14"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Сводка</div>
+          <div class="brand-tag">новости про программирование</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnRefreshTop" aria-label="Обновить" title="Обновить">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" aria-label="Настройки" title="Настройки">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero card-surface">
+      <div class="lg-lens" data-lg-lens aria-hidden="true"></div>
+      <p class="hero-kicker">НЕЙРОСЕТЬ • СБОР ДАННЫХ</p>
+      <h1 class="hero-title">Что нового в <span class="grad">разработке</span></h1>
+      <p class="hero-sub">Собираем новости о программировании, классифицируем нейросетью и показываем главное.</p>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Поиск по новостям..." autocomplete="off" />
+      </div>
+    </section>
+
+    <nav class="tabs-wrap">
+      <div class="chip-set tabs" id="tabs" aria-label="Категории">
+        <button class="chip selected" data-tab="all">Все</button>
+        <button class="chip" data-tab="foryou">Для вас</button>
+        <button class="chip" data-tab="ai">ИИ и данные</button>
+        <button class="chip" data-tab="web">Веб</button>
+        <button class="chip" data-tab="mobile">Мобильная</button>
+        <button class="chip" data-tab="devops">DevOps</button>
+        <button class="chip" data-tab="langs">Языки</button>
+        <button class="chip" data-tab="industry">Индустрия</button>
+      </div>
+    </nav>
+
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-pill"><span class="stat-dot live" id="statDot"></span><span id="statCount">Загрузка...</span></div>
+      <div class="stat-pill muted" id="statUpdated">—</div>
+    </section>
+
+    <main class="feed" id="feed">
+      <div class="loading-wrap" id="loadingWrap">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Загружаем новости...</span>
+      </div>
+    </main>
+
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="empty-icon">🛰️</div>
+      <div class="empty-title">Новостей пока нет</div>
+      <div class="empty-sub">Попробуйте другой год или нажмите «Обновить».</div>
+      <button class="btn-filled" id="btnRetry">Попробовать снова</button>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-brand">Сводка Dev</div>
+      <div class="footer-note">Новости о программировании. Сбор из открытых RSS, классификация локальной нейросетью.</div>
+    </footer>
+  </div>
+
+  <!-- Settings sheet -->
+  <div class="modal-overlay" id="settingsOverlay" aria-hidden="true" data-liquid-ignore>
+    <div class="modal settings-modal" role="dialog" aria-modal="true">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2 class="modal-title" style="margin:0">Настройки</h2>
+        <button class="icon-btn" id="settingsClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <div class="setting-label">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18" stroke-linecap="round"/></svg>
+          <span>Стиль интерфейса</span>
+        </div>
+        <div class="chip-set style-chips" id="styleChips" aria-label="Стиль интерфейса"></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="setting-label">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18" stroke-linecap="round"/></svg>
+          <span>Год новостей</span>
+        </div>
+        <div class="chip-set year-chips" id="yearChips" aria-label="Выбор года"></div>
+      </div>
+
+      <div class="modal-section">
+        <button class="btn-filled btn-block" id="btnRefresh">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15"/></svg>
+          Обновить новости
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- News detail modal -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true" data-liquid-ignore>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-cat" id="modalCat"></div>
+        <button class="icon-btn" id="modalClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-section">
+        <div class="modal-label"><span class="ai-badge">AI</span> Умная выжимка</div>
+        <p class="modal-summary" id="modalSummary"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Описание</div>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Уверенность нейросети</div>
+        <div class="conf-bars" id="modalConf"></div>
+      </div>
+      <a class="modal-read-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">
+        <button class="btn-filled btn-block">Читать в источнике
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Очистка старого service worker и кэшей, чтобы не показывалась устаревшая версия
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+    }
+  </script>
+  <script src="liquidGL.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

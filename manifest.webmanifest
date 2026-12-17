@@ -1,0 +1,18 @@
+{
+  "name": "Сводка — новости про программирование",
+  "short_name": "Сводка Dev",
+  "description": "Новостное приложение о программировании: сбор данных, нейросеть-классификация, умная выжимка и выбор года.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#141218",
+  "theme_color": "#1b1b21",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

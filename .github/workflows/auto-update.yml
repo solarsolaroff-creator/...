@@ -1,0 +1,59 @@
+name: Auto-update
+
+on:
+  schedule:
+    # Каждую неделю, в понедельник 03:30 UTC — плановое обслуживание.
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: 'Причина/триггер запуска'
+        required: false
+        default: 'ручной запуск из GitHub Actions'
+      merge_ref:
+        description: 'Необязательная ветка для слияния (без origin/)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  auto-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: auto-updates
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies (если есть)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else echo "lockfile нет — зависимостей нет"; fi
+
+      - name: Baseline checks
+        run: npm test
+
+      - name: Run auto-update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_UPDATE_TRIGGER: ${{ inputs.trigger || 'плановое обслуживание по расписанию' }}
+          AUTO_UPDATE_MERGE: ${{ inputs.merge_ref }}
+        run: |
+          args=""
+          if [ -n "$AUTO_UPDATE_MERGE" ]; then
+            args="--merge $AUTO_UPDATE_MERGE"
+          fi
+          node scripts/auto-update.mjs once --trigger "$AUTO_UPDATE_TRIGGER" $args

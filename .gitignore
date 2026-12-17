@@ -1,0 +1,28 @@
+# Служебные файлы автообновления (состояние, логи, lock, триггеры)
+.auto-update/
+
+# Зависимости и логи
+node_modules/
+npm-debug.log*
+*.log
+
+# Секреты и локальные ключи — никогда не коммитим
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+.netrc
+.npmrc
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
